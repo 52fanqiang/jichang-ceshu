@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机场节点怎么测速？客户端里的延迟是什么、为什么延迟低还卡、晚高峰怎么测、看视频和上 AI 各选什么节点</title>
+<meta name="description" content="机场测速和选节点的手册：Clash 等客户端里显示的延迟毫秒数测的是什么，为什么延迟低速度却慢，真实速度怎么测（fast.com、YouTube 详细统计信息），为什么一定要在晚高峰测，自动选择和固定节点怎么取舍，看视频、上 AI 各该选什么节点，测速常见问题。">
+<meta name="keywords" content="机场测速,节点延迟,Clash延迟测试,机场节点怎么选,延迟低但很卡,晚高峰测速,自动选择节点,url-test,机场速度慢">
+<link rel="canonical" href="https://52fanqiang.github.io/jichang-ceshu/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://52fanqiang.github.io/jichang-ceshu/">
+<meta property="og:title" content="机场节点怎么测速？客户端里的延迟是什么、为什么延迟低还卡、晚高峰怎么测、看视频和上 AI 各选什么节点">
+<meta property="og:description" content="客户端延迟测的是什么、延迟低为什么还卡、真实速度怎么测、晚高峰怎么测、自动选择还是固定节点、各种用途怎么选节点。">
+<meta property="og:locale" content="zh_CN">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#f2f8f9;--card:#fff;--ink:#13262b;--muted:#566a70;--line:#d5e7ea;--accent:#0e7490;--accent-soft:#e3f3f6;--ok:#2f7d4f;--bad:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{padding:48px 0 30px;border-bottom:3px solid var(--accent)}
+header h1{margin:0 0 12px;font-size:28px;line-height:1.4;letter-spacing:.5px}
+header p{margin:0;color:var(--muted);font-size:15px}
+.status{display:inline-block;margin-top:16px;background:var(--accent-soft);color:var(--accent);border:1px solid #b8dde4;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.meta{margin-top:10px;font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+h2{font-size:21px;margin:44px 0 14px;line-height:1.4}
+h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:10px;vertical-align:middle}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:26px 0;font-size:15px}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.toc li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;min-width:120px}
+th{background:#e5f2f4}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.live{background:var(--card);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 18px;margin:12px 0}
+.live b{color:var(--accent)}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps li{counter-increment:s;position:relative;padding-left:42px;margin:14px 0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.check{list-style:none;padding-left:0}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px 10px 40px;margin:8px 0;position:relative}
+.check li::before{content:"☐";position:absolute;left:14px;top:10px;color:var(--accent);font-size:18px;line-height:1.5}
+.dont li{margin:8px 0}
+.dont li strong{color:var(--bad)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0}
+.note{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer;padding:6px 0}
+details p{margin:4px 0 10px;color:var(--muted)}
+.promo{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:16px 20px;margin:26px 0 0}
+.promo .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
+.promo p{margin:8px 0}
+.promo .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:7px 18px;margin:4px 0}
+.promo .note{margin:6px 0 0}
+footer{margin-top:48px;padding:24px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+pre{background:#1f2430;color:#e6e6e6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+</style>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "机场节点怎么测速？客户端里的延迟是什么、为什么延迟低还卡、晚高峰怎么测、看视频和上 AI 各选什么节点",
+"inLanguage": "zh-CN",
+"datePublished": "2026-12-26",
+"dateModified": "2026-12-26",
+"author": {
+"@type": "Person",
+"name": "科学上网手册合集"
+},
+"description": "机场测速和选节点的手册：Clash 等客户端里显示的延迟毫秒数测的是什么，为什么延迟低速度却慢，真实速度怎么测（fast.com、YouTube 详细统计信息），为什么一定要在晚高峰测，自动选择和固定节点怎么取舍，看视频、上 AI 各该选什么节点，测速常见问题。"
+}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Clash 里显示的延迟测的是什么？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "多数客户端是通过节点向一个测试网址发请求，看多久收到回应，mihomo 文档的示例测试地址是 gstatic 的 generate_204。它说明节点通不通、回话快不快，不代表带宽，也不代表晚高峰的速度。"
+}
+},
+{
+"@type": "Question",
+"name": "为什么节点延迟很低，看视频还是卡？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "延迟和带宽是两回事。延迟低只说明离得近、响应快，晚高峰时节点和跨境线路拥堵，带宽不够照样卡。用 fast.com 或 YouTube 的「详细统计信息」测真实速度，再决定换不换节点。"
+}
+},
+{
+"@type": "Question",
+"name": "机场节点什么时候测速最准？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "晚上 8 点到 11 点。大多数机场白天都快，差距在晚高峰才拉开。试用期挑晚上连测两三天，每个常用地区测两三个节点，同时打开你真正要用的网站。"
+}
+},
+{
+"@type": "Question",
+"name": "自动选择好还是固定节点好？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "日常浏览可以用自动选择，节点挂了会自动换。上 ChatGPT、Claude，登录重要账号，看长视频，建议固定节点，因为自动选择会让出口 IP 和地区随时变化。嫌它跳得频繁，可以把容差调大。"
+}
+},
+{
+"@type": "Question",
+"name": "看 YouTube 选哪个地区的节点？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "优先选香港、日本、新加坡这些近的地区、1 倍流量的节点，先测带宽再看延迟。YouTube 官方推荐 1080p 稳定 5 Mbps、4K 20 Mbps。"
+}
+}
+]
+}
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>机场节点怎么测速？<br>延迟是什么、为什么延迟低还卡、晚高峰怎么测、怎么选节点</h1>
+<p>很多人挑节点只看一个数：客户端里测出来的延迟，谁的毫秒数小就用谁。结果延迟 80 毫秒的节点，看视频照样转圈。这份手册讲清楚那个数到底测的是什么，真实速度该怎么测，以及看视频、上 AI 各该怎么选节点。</p>
+<div class="meta">最后核实：2026 年 12 月 26 日 · 长期更新 · <a href="https://github.com/52fanqiang/jichang-ceshu">GitHub 版</a></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<aside class="promo">
+<p><span class="tag">推广</span><strong>我在用的机场：甲壳虫</strong></p>
+<p>节点名字里地区、编号、倍率、住宅、备用都写得清清楚楚，测速、选节点一眼就能对上；每台服务器有主、备用两种连接方式。用邀请码 <strong>F8MVASK3</strong> 注册打 8 折，送 1GB 试用，够你在晚高峰把几个地区测一遍；只卖月付，10 元起，支付宝、微信能付。</p>
+<a class="btn" href="https://jkcvpn.com/app/register?code=F8MVASK3" rel="sponsored nofollow">用邀请码注册领试用</a>
+<p class="note">缺点也写在这：只有香港、美国、日本、新加坡、德国五个地区；部分节点是 1.5 倍、2 倍流量；买了不退款。为什么选它，见下文<a href="#mine">我自己怎么测、怎么选</a>。</p>
+</aside>
+
+<nav class="toc">
+<strong>目录</strong>
+<ol>
+<li><a href="#verdict">先说结论</a></li>
+<li><a href="#delay">客户端里的「延迟」测的是什么</a></li>
+<li><a href="#slow">为什么延迟低，看视频还是卡</a></li>
+<li><a href="#speed">真实速度怎么测</a></li>
+<li><a href="#peak">为什么一定要在晚高峰测</a></li>
+<li><a href="#auto">自动选择，还是固定节点</a></li>
+<li><a href="#pick">按用途选节点</a></li>
+<li><a href="#errors">测速常见问题对照</a></li>
+<li><a href="#mine">我自己怎么测、怎么选</a></li>
+<li><a href="#faq">常见问题 FAQ</a></li>
+</ol>
+</nav>
+
+<section id="verdict">
+<h2>先说结论</h2>
+<ul>
+<li><strong>客户端里的延迟，只说明「通不通、回话快不快」</strong>，不代表带宽。延迟低的节点，晚上照样可能慢。</li>
+<li><strong>真实速度要拿下载去测</strong>：用 fast.com 跑一下，或者看 YouTube 的「详细统计信息」。</li>
+<li><strong>测速一定放在晚上 8 点到 11 点</strong>，白天测出来的数字参考价值不大。</li>
+<li><strong>上 AI、看视频，别开自动选择</strong>，挑定一个节点固定用。</li>
+</ul>
+</section>
+
+<section id="delay">
+<h2>客户端里的「延迟」测的是什么</h2>
+<p>Clash Verge Rev、FlClash、小火箭这些客户端，节点旁边都有一个毫秒数。多数客户端的做法大致是：通过这个节点向一个测试网址发请求，看多久收到回应。以 mihomo（Clash Meta 内核）的文档为例，代理组里有几个相关设置：</p>
+<table>
+<thead><tr><th>设置</th><th>文档里的意思</th></tr></thead>
+<tbody>
+<tr><td>url</td><td>健康检查的测试地址，文档示例用的是 https://www.gstatic.com/generate_204</td></tr>
+<tr><td>interval</td><td>多少秒自动测一次，示例是 300 秒</td></tr>
+<tr><td>tolerance</td><td>节点切换容差，单位毫秒：新节点要比当前节点快出这么多，才会切过去</td></tr>
+<tr><td>lazy</td><td>默认开启：这个代理组没被用到的时候，不去测</td></tr>
+<tr><td>timeout</td><td>超过多少毫秒算超时</td></tr>
+</tbody>
+</table>
+<p>所以这个数字回答的是：<strong>这个节点现在能不能连上、回一句话要多久</strong>。它不测你能跑多快，也不测高峰期会不会掉速。测出来是「超时」或者一串红，说明节点此刻不通；测出来 100 毫秒，只说明通、而且回话不慢。</p>
+<p class="note">参考：<a href="https://wiki.metacubex.one/config/proxy-groups/url-test/" rel="nofollow">mihomo 文档：自动选择（url-test）</a> · <a href="https://wiki.metacubex.one/config/proxy-groups/" rel="nofollow">mihomo 文档：代理组通用字段</a></p>
+</section>
+
+<section id="slow">
+<h2>为什么延迟低，看视频还是卡</h2>
+<ol class="steps">
+<li><strong>延迟和带宽是两回事</strong>：一条路可以很短但很窄。延迟低说明离得近、响应快，不说明这条线路能同时塞下多少流量；</li>
+<li><strong>晚高峰挤</strong>：晚上用的人多，节点出口和跨境线路都在排队。测延迟时只发一个很小的请求，看不出来；一看视频就挤不动了；</li>
+<li><strong>测的地址和你要去的地方不一样</strong>：测试地址通不代表 YouTube、ChatGPT 也顺。某个节点上某个网站慢，在别的节点上可能就好；</li>
+<li><strong>倍率和限速</strong>：有的低价节点本身就限速，延迟好看，速度上不去。</li>
+</ol>
+<p>反过来也成立：美国节点延迟两三百毫秒很正常，只要带宽够、高峰期不挤，看 1080p 一样流畅，只是网页点开时会慢半拍。</p>
+</section>
+
+<section id="speed">
+<h2>真实速度怎么测</h2>
+<ul>
+<li><strong>fast.com</strong>：Netflix 做的测速网站，页面写明它是从 Netflix 的服务器下载、上传一系列数据来算速度。连上节点后打开就开始测，默认只显示下载速度；点「Show more info」能看到上传速度和两种延迟，空闲时的延迟和满载时的延迟差得越多，说明一跑满就越容易卡（页面把这个差叫 bufferbloat）；</li>
+<li><strong>YouTube「详细统计信息」</strong>：电脑上放一个视频，在画面上点右键选「详细统计信息」，看「连接速度」那一行。这是你看视频时实际跑到的速度，最贴近真实体验；</li>
+<li><strong>下一个大文件</strong>：从国外网站下一个几百 MB 的文件，看下载速度稳不稳，比瞬间的峰值更有参考价值。</li>
+</ul>
+<p>要多少才够？看视频的话，YouTube 官方推荐 1080p 稳定 5 Mbps、4K 20 Mbps，详细的数字见 <a href="https://chinesevpn.github.io/youtube-netflix-china/#speed">看视频手册里那张表</a>。</p>
+<p class="note">参考：<a href="https://fast.com/" rel="nofollow">fast.com 页面说明（英文）</a></p>
+</section>
+
+<section id="peak">
+<h2>为什么一定要在晚高峰测</h2>
+<p>绝大多数机场，白天都挺快。真正拉开差距的是晚上 8 点到 11 点。所以：</p>
+<ul class="check">
+<li><strong>试用期就挑晚上测</strong>，别下午测完觉得不错就买了；</li>
+<li><strong>连着测两三天</strong>，一天的数字可能刚好赶上运气好或者运气差；</li>
+<li><strong>每个常用地区挑两三个节点各测一次</strong>，记下 fast.com 的下载速度和满载延迟；</li>
+<li><strong>同时打开你真正要用的网站</strong>：看视频的放一段 1080p，上 AI 的打开 ChatGPT 聊几句，比任何测速数字都直接。</li>
+</ul>
+</section>
+
+<section id="auto">
+<h2>自动选择，还是固定节点</h2>
+<p>订阅里通常有一个「自动选择」组，它会按上面说的延迟测试，自动挑最快的节点。两种用法各有适合的场景：</p>
+<table>
+<thead><tr><th>用法</th><th>好处</th><th>坏处</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>自动选择</td><td>一个节点挂了会自动换，不用管</td><td>出口 IP 和地区随时可能变；每换一次，正在看的视频要重新缓冲</td><td>日常浏览、刷网页</td></tr>
+<tr><td>固定节点</td><td>IP 和地区稳定，网站看到的一直是同一个你</td><td>节点挂了要自己手动换</td><td>上 AI、登录重要账号、看长视频</td></tr>
+</tbody>
+</table>
+<p>用自动选择嫌它跳来跳去的，可以把容差（tolerance）设大一点，比如 50 到 100 毫秒，新节点要明显更快才切。上 AI 一定要固定，原因见 <a href="https://52fanqiang.github.io/jichang-ai/#nodes">机场上 AI 的手册</a>。</p>
+</section>
+
+<section id="pick">
+<h2>按用途选节点</h2>
+<table>
+<thead><tr><th>你要做的事</th><th>优先选</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>看 YouTube、Netflix</td><td>香港、日本、新加坡这些近的地区，1 倍流量的节点</td><td>先测带宽，再看延迟；看 Netflix 的话，片库跟着节点地区走</td></tr>
+<tr><td>上 ChatGPT、Claude</td><td>美国、日本、新加坡、台湾，有住宅 IP 节点更好</td><td>别用香港节点；固定一个，别开自动选择</td></tr>
+<tr><td>刷网页、看新闻</td><td>延迟低的近地区节点</td><td>可以开自动选择</td></tr>
+<tr><td>下载大文件</td><td>晚上带宽稳的节点，避开 1.5 倍、2 倍流量的</td><td>大文件很吃流量，算好倍率</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="errors">
+<h2>测速常见问题对照</h2>
+<table>
+<thead><tr><th>你看到的</th><th>多半是什么原因</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>所有节点都超时、一片红</td><td>订阅过期、没更新，或者本地网络本身有问题</td><td>先更新订阅；关掉代理看国内网站能不能开；再看机场公告</td></tr>
+<tr><td>延迟正常，但网页打不开</td><td>客户端没走代理，或者分流规则没生效</td><td>切到全局模式试试，能开就是规则的问题</td></tr>
+<tr><td>延迟很低，看视频卡</td><td>带宽不够或者高峰期拥堵</td><td>用 fast.com 测真实速度，换节点或降画质</td></tr>
+<tr><td>白天快，晚上慢</td><td>晚高峰拥堵</td><td>换人少的节点、换个地区，或者考虑换机场</td></tr>
+<tr><td>自动选择老是来回跳</td><td>几个节点延迟差不多，容差太小</td><td>把 tolerance 调大，或者直接固定节点</td></tr>
+<tr><td>所有节点延迟一模一样、一起断</td><td>节点名字很多，背后可能只有一两台机器</td><td>这是要留心的信号，见每周机场动态</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="mine">
+<h2>我自己怎么测、怎么选</h2>
+<div class="box">
+<p>我在用的是<a href="https://jkcvpn.com/app/register?code=F8MVASK3" rel="sponsored nofollow">甲壳虫</a>，邀请码 <strong>F8MVASK3</strong>，注册打 8 折。它目前有 27 台服务器，分在五个地区：香港 10、美国 6、日本 4、新加坡 4、德国 3。</p>
+<p>我的做法：注册拿到 1GB 试用以后，挑一个晚上，香港、日本、美国各测两个节点，fast.com 跑一遍，再各放一段 1080p。日常看视频固定一个测下来最稳的香港或日本节点；上 ChatGPT、Claude 固定用美国标着「住宅ISP」的节点。</p>
+<p>它的节点名字直接写了倍率：香港 01 到 05 号、美国的住宅 ISP 节点是 1.5 倍，美国三网节点是 2 倍，其余是 1 倍。所以看视频、下载我都挑 1 倍的，只有上 AI 才用住宅节点。每台服务器还有主、备用两种连接方式，主连接测出来超时，先换备用试试。</p>
+<p>缺点照写：只有五个地区；流量按月重置、用不完不结转；买了不退款。测速再好，也只代表你测的那几天，机场的线路一直在变，晚高峰隔一阵就该重新测一次。</p>
+</div>
+</section>
+
+<section id="faq">
+<h2>常见问题 FAQ</h2>
+<details><summary>Clash 里显示的延迟测的是什么？</summary><p>多数客户端是通过节点向一个测试网址发请求，看多久收到回应，mihomo 文档的示例测试地址是 gstatic 的 generate_204。它说明节点通不通、回话快不快，不代表带宽，也不代表晚高峰的速度。</p></details>
+<details><summary>为什么节点延迟很低，看视频还是卡？</summary><p>延迟和带宽是两回事。延迟低只说明离得近、响应快，晚高峰时节点和跨境线路拥堵，带宽不够照样卡。用 fast.com 或 YouTube 的「详细统计信息」测真实速度，再决定换不换节点。</p></details>
+<details><summary>机场节点什么时候测速最准？</summary><p>晚上 8 点到 11 点。大多数机场白天都快，差距在晚高峰才拉开。试用期挑晚上连测两三天，每个常用地区测两三个节点，同时打开你真正要用的网站。</p></details>
+<details><summary>自动选择好还是固定节点好？</summary><p>日常浏览可以用自动选择，节点挂了会自动换。上 ChatGPT、Claude，登录重要账号，看长视频，建议固定节点，因为自动选择会让出口 IP 和地区随时变化。嫌它跳得频繁，可以把容差调大。</p></details>
+<details><summary>看 YouTube 选哪个地区的节点？</summary><p>优先选香港、日本、新加坡这些近的地区、1 倍流量的节点，先测带宽再看延迟。YouTube 官方推荐 1080p 稳定 5 Mbps、4K 20 Mbps。</p></details>
+</section>
+
+</main>
+
+<footer class="wrap">
+<p>测速方法对任何机场都适用。发现哪里写错了，欢迎到 <a href="https://github.com/52fanqiang/jichang-ceshu">GitHub 仓库</a>提 Issue。</p>
+<p>相关手册：<a href="https://52fanqiang.github.io/jichang-guide/">机场怎么选</a> · <a href="https://52fanqiang.github.io/dingyue-guide/">订阅导入教程</a> · <a href="https://52fanqiang.github.io/jichang-ai/">什么机场能用 AI</a> · <a href="https://52fanqiang.github.io/jichang-news/">每周机场动态</a></p>
+<p><a href="https://52fanqiang.github.io/">← 回到机场手册合集</a></p>
+<p style="opacity:.8">*文中含推广链接。测速和选节点的方法对任何一家机场都适用。</p>
+</footer>
+
+</body>
+</html>
